@@ -1,3 +1,8 @@
+import heroAlpineImage from '../assets/images/hero_alpine_skier_1797870239125.jpg';
+import ridgeImage from '../assets/images/tour_backcountry_ridge_1797870237761.jpg';
+import saunaImage from '../assets/images/tour_mountain_sauna_1797870237407.jpg';
+import fikaImage from '../assets/images/tour_cabin_fika_1797870237363.jpg';
+
 export type TourLevel = 'all' | 'nyborjare' | 'medel' | 'erfaren';
 
 export interface TourItem {
@@ -40,10 +45,10 @@ export interface FaqEntry {
   answer: string;
 }
 
-export const HERO_ALPINE_IMAGE = '/src/assets/images/hero_alpine_skier_1797870239125.jpg';
-export const RIDGE_IMAGE = '/src/assets/images/tour_backcountry_ridge_1797870237761.jpg';
-export const SAUNA_IMAGE = '/src/assets/images/tour_mountain_sauna_1797870237407.jpg';
-export const FIKA_IMAGE = '/src/assets/images/tour_cabin_fika_1797870237363.jpg';
+export const HERO_ALPINE_IMAGE = heroAlpineImage;
+export const RIDGE_IMAGE = ridgeImage;
+export const SAUNA_IMAGE = saunaImage;
+export const FIKA_IMAGE = fikaImage;
 
 export const LEVEL_FILTERS: { id: TourLevel; label: string }[] = [
   { id: 'all', label: 'Alla turer' },
@@ -71,7 +76,7 @@ export const TOURS: TourItem[] = [
     groupSize: 'Max 8 pers',
     price: 990,
     priceLabel: '990 kr',
-    image: '/src/assets/images/tour_cabin_fika_1797870237363.jpg',
+    image: fikaImage,
     imageAlt: 'Ljus skandinavisk fjällstuga med panoramafönster, kaffepanna och nybakade bullar',
     description:
       'En trygg och naturnära introduktion till topptur i mjuk fjällterräng. Vi går igenom stighudar, teknik och avslutar med nykokt kaffe i stugan.',
@@ -87,7 +92,7 @@ export const TOURS: TourItem[] = [
     groupSize: 'Max 6 pers',
     price: 1690,
     priceLabel: '1 690 kr',
-    image: '/src/assets/images/tour_backcountry_ridge_1797870237761.jpg',
+    image: ridgeImage,
     imageAlt: 'Tre skidåkare som går på stighudar uppför en solbelyst snökam mot klarblå vinterhimmel',
     description:
       'Vår mest uppskattade heldagstur längs vidsträckta kammar med milsvid utsikt mot norska gränsen och långa, orörda åk tillbaka ner i dalen.',
@@ -103,7 +108,7 @@ export const TOURS: TourItem[] = [
     groupSize: 'Max 6 pers',
     price: 2290,
     priceLabel: '2 290 kr',
-    image: '/src/assets/images/tour_mountain_sauna_1797870237407.jpg',
+    image: saunaImage,
     imageAlt: 'Minimalistisk mörk träbastu med panoramafönster och ångande badtunna över frusen fjällsjö',
     description:
       'Två tekniska åk i brantare rännor följt av vedeldad cederbastu, varm badtunna och kvällsmål med utsikt över den frusna sjön.',

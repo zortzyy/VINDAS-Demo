@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --color-alpine: #014984;
+  --color-sky: #4E90CA;
+  --color-ice: #E3EFF8;
+  --color-snow: #F4F8FB;
+  --color-sun: #F8EC3B;
+  --color-navy: #0B1633;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F4F8FB;
+    color: #0B1633;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-alpine-display {
+  font-family: var(--font-display);
+}
+
+@keyframes alpine-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes alpine-stamp {
+  from {
+    opacity: 0;
+    transform: scale(0.88) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.anim-alpine-rise {
+  animation: alpine-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-alpine-delay {
+  animation: alpine-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+.anim-alpine-stamp {
+  animation: alpine-stamp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+/* Scroll-driven parallax & skier descent helpers (GPU-composited translate3d, iOS Safari safe) */
+:root {
+  --scroll-progress: 0;
+  --descent: 0;
+  --hero-fade: 1;
+  --scroll-cue-opacity: 1;
+}
+
+.scroll-progress-bar {
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Skier glides smoothly via damped S-turn transforms driven directly by useParallax */
+.parallax-skier-carve {
+  transform: translate3d(6%, -4%, 0) scale(1.28) rotate(-0.6deg);
+  transform-origin: 56% 50%;
+  will-change: transform;
+}
+
+.parallax-hero-type {
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
+.parallax-hero-front {
+  will-change: transform, opacity;
+}
+
+.scroll-cue-fade {
+  opacity: var(--scroll-cue-opacity, 1);
+  transition: opacity 0.25s ease-out;
+}
+
+/* Subtle bottom bounce for the scroll invitation */
+@keyframes alpine-cue-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.anim-cue-bob {
+  animation: alpine-cue-bob 1.8s ease-in-out infinite;
+}
+
+.parallax-card-img {
+  transform: translate3d(0, calc(var(--p, 0) * -18px), 0) scale(1.14);
+  will-change: transform;
+}
+
+.parallax-band-img {
+  transform: translate3d(0, calc(var(--p, 0) * 52px), 0) scale(1.24);
+  will-change: transform;
+}
+
+.parallax-drift-down {
+  transform: translate3d(0, calc(var(--p, 0) * 24px), 0);
+  will-change: transform;
+}
+
+.parallax-drift-up {
+  transform: translate3d(0, calc(var(--p, 0) * -28px), 0);
+  will-change: transform;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 639px) {
+  .parallax-skier-carve {
+    transform: translate3d(4.5%, -3%, 0) scale(1.24) rotate(-0.6deg);
+    transform-origin: 56% 48%;
+  }
+
+  .parallax-band-img {
+    transform: translate3d(0, calc(var(--p, 0) * 34px), 0) scale(1.22);
+  }
+
+  .parallax-drift-down {
+    transform: translate3d(0, calc(var(--p, 0) * 14px), 0);
+  }
+
+  .parallax-drift-up {
+    transform: translate3d(0, calc(var(--p, 0) * -16px), 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-alpine-rise,
+  .anim-alpine-delay,
+  .anim-alpine-stamp,
+  .anim-cue-bob {
+    animation: none;
+  }
+
+  .parallax-skier-carve,
+  .parallax-hero-type,
+  .parallax-hero-front,
+  .parallax-card-img,
+  .parallax-band-img,
+  .parallax-drift-down,
+  .parallax-drift-up {
+    transform: none !important;
+    opacity: 1 !important;
+    will-change: auto;
+  }
+
+  .scroll-cue-fade {
+    display: none;
+  }
+
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

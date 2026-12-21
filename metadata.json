@@ -1,0 +1,6 @@
+{
+  "name": "FREKVENS Göteborg — Livefestival & Klubb",
+  "description": "Svensk musikfestival- och klubbupplevelse i Göteborg. Full volym efter mörker med 28 artister, tre scener och tre intensiva nätter vid Bananpiren.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
